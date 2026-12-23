@@ -158,9 +158,10 @@ footer p{margin:0}
     <dl class="meta">
       <dt>기간</dt><dd>2026.03 – 2026.06</dd>
       <dt>팀</dt><dd>4명</dd>
-      <dt>내 역할</dt><dd>게임플레이 프로그래밍: 잠입자 미션 전체, 아이템, 은신·엄폐, 추격자 스킬, 이동</dd>
+      <dt>내 역할</dt><dd>VR 인터랙션 전담: 잠입자 미션 전체, 아이템, 은신·엄폐, 추격자 스킬과 햅틱 피드백, 이동</dd>
       <dt>기술</dt><dd>Unity, C#, Photon Fusion 2, XR Interaction Toolkit, OpenXR (Meta Quest)</dd>
-      <dt>코드</dt><dd><a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO">GitHub 저장소</a> · 커밋 25개</dd>
+      <dt>코드</dt><dd><a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO">팀 저장소</a>(팀원 계정) · 커밋 25개</dd>
+      <dt>내 스크립트</dt><dd><a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/StealthDetector.cs">StealthDetector</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/CoverAssistSystem.cs">CoverAssistSystem</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/CoverHighlightSystem.cs">CoverHighlightSystem</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/PlayerSprint.cs">PlayerSprint</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/DataMissionInteractor.cs">DataMissionInteractor</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/FuseBoxMission.cs">FuseBoxMission</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/FuseBoxManager.cs">FuseBoxManager</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/EscapeLever.cs">EscapeLever</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/StickyBomb.cs">StickyBomb</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/EMPDoor.cs">EMPDoor</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/ChaserDualRadar.cs">ChaserDualRadar</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/ChaserElectricShock.cs">ChaserElectricShock</a>, <a href="https://github.com/rlawhdrhs/Capstone-Project_Project_ECHO/blob/develop/Assets/_Scripts/RunawayStatus.cs">RunawayStatus</a><br><span style="font-size:13px;color:var(--muted,#666)">처음 작성은 제가 했고, 일부 파일에는 이후 팀원이 네트워크 연동을 더했습니다.</span></dd>
     </dl>
   </div>
 
@@ -285,6 +286,7 @@ footer p{margin:0}
       <dt>팀</dt><dd>4명</dd>
       <dt>내 역할</dt><dd>AR 퍼즐 2종, 스토리와 대사 전체, 대사 재생 시스템, 로그인과 마이페이지</dd>
       <dt>기술</dt><dd>Unity, C#, AR Foundation (ARCore), Firebase Auth, Google Sign-In</dd>
+      <dt>빌드</dt><dd>Android (ARCore) 빌드를 직접 하고 경복궁 현장에서 시연</dd>
       <dt>코드</dt><dd><a href="https://github.com/Dldusdn1/GyeongbokgungAR">GitHub 저장소</a></dd>
     </dl>
   </div>
@@ -383,24 +385,29 @@ footer p{margin:0}
       <div class="canvas" data-src="sketches/tree.html"><img src="assets/p5-tree.jpg" alt="바람에 흔들리는 네온색 재귀 나무들"><button class="btn" type="button">직접 실행해 보기</button></div>
       <h3>바람 부는 재귀 나무</h3>
       <p>벡터로 가지 방향을 계산하는 재귀 나무에 바람을 힘 벡터로 섞어, 짧은 가지일수록 더 흔들리게 했습니다. 반딧불은 수명이 있는 파티클입니다.</p>
-      <p class="howto">마우스 좌우: 바람 방향 · 클릭: 나무 심기 · 드래그: 반딧불</p>
+      <p class="howto">마우스 좌우: 바람 방향 · 클릭: 나무 심기 · 드래그: 반딧불</p><p style="margin-top:8px"><a href="sketches/tree.html" target="_blank" rel="noopener">새 탭에서 열기</a></p>
     </article>
     <article class="sketch">
       <div class="canvas" data-src="sketches/galaxy.html"><img src="assets/p5-galaxy.jpg" alt="빛나는 중심을 별 500개가 도는 은하"><button class="btn" type="button">직접 실행해 보기</button></div>
       <h3>은하 파티클</h3>
       <p>별 500개가 빛나는 중심을 돌고, 가산 혼합(ADD)으로 빛이 겹쳐 보이게 했습니다. 누르고 있으면 별이 lerp로 중심에 빨려 들어갑니다.</p>
-      <p class="howto">마우스 좌우: 회전 속도 · 위아래: 확대 · 드래그: 수축 · 클릭: 색 바꾸기</p>
+      <p class="howto">마우스 좌우: 회전 속도 · 위아래: 확대 · 드래그: 수축 · 클릭: 색 바꾸기</p><p style="margin-top:8px"><a href="sketches/galaxy.html" target="_blank" rel="noopener">새 탭에서 열기</a></p>
     </article>
   </div>
   <p class="note" style="margin-top:14px">p5.js 작품 코드: <a href="https://github.com/Dldusdn1/p5_programming">github.com/Dldusdn1/p5_programming</a></p>
 </div></section>
 
 <section class="band" id="skills" style="padding-top:0"><div class="wrap">
+  <h2>학력</h2>
+  <dl class="skills" style="margin-bottom:40px">
+    <dt>대학교</dt><dd>세종대학교 소프트웨어학과 · 2027년 2월 졸업 예정</dd>
+  </dl>
   <h2>기술</h2>
   <dl class="skills">
     <dt>언어</dt><dd>C# (주력), Java, JavaScript</dd>
     <dt>엔진</dt><dd>Unity: XR Interaction Toolkit, Input System, AR Foundation (ARCore), Character Controller, 코루틴과 UnityEvent 기반 게임 흐름</dd>
     <dt>네트워크</dt><dd>Photon Fusion 2 (호스트·클라이언트 역할 분기), Java TCP 소켓</dd>
+    <dt>빌드</dt><dd>Android (ARCore) 빌드와 경복궁 현장 시연</dd>
     <dt>백엔드 연동</dt><dd>Firebase Auth, Google Sign-In</dd>
     <dt>협업</dt><dd>Git 기능 브랜치와 Pull Request로 4명 팀 개발, 플레이 테스트 피드백 반영</dd>
   </dl>
