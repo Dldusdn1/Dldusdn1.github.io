@@ -132,7 +132,7 @@ footer p{margin:0}
   <div class="hero">
     <div>
       <h1>몸으로 하는 게임플레이를 코드로 만드는 Unity 게임 클라이언트 프로그래머, 이연우</h1>
-      <p class="lead" style="margin-top:20px">퓨즈를 꽂고, 몸을 숙여 숨고, 팔을 벌려 기술을 쓰는 VR 게임의 미션·아이템·스킬과, 실제 궁궐을 걸으며 푸는 AR 게임의 퍼즐과 스토리를 만들었습니다. 입력을 판정하고, 피드백을 주고, 네트워크로 상대 화면에 전달하는 게임플레이 코드를 씁니다.</p>
+      <p class="lead" style="margin-top:20px">퓨즈를 꽂고, 몸을 숙여 숨고, 팔을 벌려 기술을 쓰는 VR 게임의 미션·아이템·스킬과, 실제 궁궐을 걸으며 푸는 AR 게임의 퍼즐과 스토리를 만들었습니다. 몸동작을 입력으로 판정하고, 진동과 시각 효과로 바로 피드백하는 게임플레이 코드를 씁니다.</p>
       <ul class="tags"><li>Unity</li><li>C#</li><li>Photon Fusion 2</li><li>XR Interaction Toolkit</li><li>AR Foundation</li><li>Firebase</li><li>Java 소켓</li></ul>
       <div class="cta"><a class="btn p" href="#echo">프로젝트 보기</a><a class="btn" href="https://github.com/Dldusdn1">GitHub</a><a class="btn" href="#contact">연락하기</a></div>
     </div>
@@ -144,7 +144,7 @@ footer p{margin:0}
   <div class="strengths">
     <div class="st"><h4>게임플레이 시스템</h4><p>미션 3종, 아이템, 추격자 스킬 2종, AR 퍼즐 2종을 기획 의도에 맞춰 구현</p></div>
     <div class="st"><h4>입력 판정과 피드백</h4><p>그립, 트리거, 헤드셋 높이, 팔 간격, 카메라 각도로 행동을 판정하고 햅틱과 이펙트로 응답</p></div>
-    <div class="st"><h4>멀티플레이</h4><p>Photon Fusion 2에서 RPC로 이펙트 동기화, 호스트·클라이언트 역할별 설정 분기</p></div>
+    <div class="st"><h4>멀티플레이</h4><p>Photon Fusion 2 1:1 게임에서 호스트·클라이언트 역할에 따라 이동 속도 분기</p></div>
     <div class="st"><h4>개발 도구와 구조</h4><p>에디터용 모의 AR 카메라, 공용 대사 재생 컴포넌트, 프리팹 분리와 이벤트 기반 미션 연결</p></div>
   </div>
 </div></header>
@@ -192,7 +192,7 @@ footer p{margin:0}
     <div>
       <h4>미션 2. 손을 대고 버티는 데이터 수집</h4>
       <ul class="how">
-        <li>XRI 터치 시작·종료 이벤트로 타이머를 켜고 끄며, 손을 3초 동안 떼지 않아야 완료됩니다.</li>
+        <li>XRI 호버 시작·종료 이벤트로 타이머를 켜고 끄며, 손을 3초 동안 떼지 않아야 완료됩니다.</li>
         <li>중간에 손을 떼면 타이머를 0으로 되돌려, 추격자가 다가오는 동안 버틸지 도망칠지 고르게 만듭니다.</li>
       </ul>
       <code class="file">DataMissionInteractor.cs</code>
@@ -218,8 +218,8 @@ footer p{margin:0}
       <h4>추격자 스킬: 전기충격</h4>
       <ul class="how">
         <li>양손 그립을 1초 쥐면 충전, 충전된 순간보다 팔을 0.4m 이상 벌리면 발동하는 2단계 입력입니다. 충전 중에는 약한 진동, 완료 시 강한 진동으로 상태를 알립니다.</li>
-        <li>발동하면 내 화면에 이펙트를 바로 만들고, RPC로 상대 화면에도 같은 위치·크기의 이펙트를 재생합니다.</li>
-        <li>반경 3m 안의 잠입자는 3초 동안 이동이 막히고, 스킬 사용 자체도 소리를 내서 센서에 걸리게 했습니다.</li>
+        <li>충전 중이나 충전 후에 그립을 하나라도 놓으면 바로 취소되어, 의도하지 않은 발동을 막습니다.</li>
+        <li>반경 3m 안의 잠입자는 이동 컴포넌트가 꺼져 3초 동안 움직이지 못합니다.</li>
       </ul>
       <code class="file">ChaserElectricShock.cs · RunawayStatus.cs</code>
     </div>
@@ -269,7 +269,7 @@ footer p{margin:0}
   <div class="fixes">
     <div class="fix"><h4>바라보는 엄폐물 강조가 깜빡임</h4><dl><dt>원인</dt><dd>머리의 미세한 떨림 때문에 얇은 Raycast가 엄폐물 가장자리에서 맞았다 빗나가기를 반복</dd><dt>해결</dt><dd>반경 0.3m의 SphereCast로 판정에 두께를 주고, MaterialPropertyBlock으로 색만 바꿔 재질 복제 없이 강조</dd></dl></div>
     <div class="fix"><h4>꽂은 퓨즈가 다시 빠지거나 간섭함</h4><dl><dt>원인</dt><dd>소켓에 들어간 뒤에도 퓨즈와 소켓의 콜라이더가 살아 있어 손이나 다른 물체와 계속 충돌</dd><dt>해결</dt><dd>소켓의 선택 시작 이벤트에서 퓨즈와 소켓 콜라이더를 함께 꺼서 그 자리에 고정</dd></dl></div>
-    <div class="fix"><h4>전기충격 이펙트가 상대 화면에 보이지 않음</h4><dl><dt>원인</dt><dd>조종 중인 센서 로봇 쪽 스크립트로 보낸 RPC가, 상대 클라이언트에서 꺼져 있는 오브젝트라 수신되지 않음</dd><dt>해결</dt><dd>내 화면에는 즉시 이펙트를 생성하고, 양쪽에서 항상 켜져 있는 본체 스크립트를 통해 RPC를 보내도록 경로 변경</dd></dl></div>
+    <div class="fix"><h4>몸을 숙여도 낮은 틈을 지나가지 못함</h4><dl><dt>원인</dt><dd>헤드셋(카메라)만 내려가고 CharacterController 높이는 1.7m 그대로라 충돌체가 걸림</dd><dt>해결</dt><dd>헤드셋 높이가 1.2m 이하이면 충돌체 높이와 중심을 매 프레임 눈높이에 맞추고, 일어서면 기본값으로 복구</dd></dl></div>
     <div class="fix"><h4>기절 중 다시 맞으면 기절 시간이 꼬임</h4><dl><dt>원인</dt><dd>앞선 기절 코루틴이 끝나면서 이동을 다시 켜 버려, 두 번째 기절이 일찍 풀림</dd><dt>해결</dt><dd>기절을 걸 때 이전 코루틴을 정지하고 처음부터 다시 세도록 변경</dd></dl></div>
   </div>
 </div></section>
@@ -400,7 +400,7 @@ footer p{margin:0}
   <dl class="skills">
     <dt>언어</dt><dd>C# (주력), Java, JavaScript</dd>
     <dt>엔진</dt><dd>Unity: XR Interaction Toolkit, Input System, AR Foundation (ARCore), Character Controller, 코루틴과 UnityEvent 기반 게임 흐름</dd>
-    <dt>네트워크</dt><dd>Photon Fusion 2 (RPC, 호스트·클라이언트 역할 분기), Java TCP 소켓</dd>
+    <dt>네트워크</dt><dd>Photon Fusion 2 (호스트·클라이언트 역할 분기), Java TCP 소켓</dd>
     <dt>백엔드 연동</dt><dd>Firebase Auth, Google Sign-In</dd>
     <dt>협업</dt><dd>Git 기능 브랜치와 Pull Request로 4명 팀 개발, 플레이 테스트 피드백 반영</dd>
   </dl>
