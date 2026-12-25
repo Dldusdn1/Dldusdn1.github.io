@@ -214,7 +214,7 @@ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-bl
     <div class="why">
       <div class="box"><h4>조정 값은 인스펙터로</h4><p>각도 45°, 거리 15m, 충전 1초, 팔 벌림 0.4m, 은신 높이 1.2m를 직렬화 필드로 두어, 플레이 테스트 중 코드를 고치지 않고 바로 조정했습니다.</p></div>
       <div class="box"><h4>미션은 결과만 알림</h4><p>미션 스크립트는 클리어 순간 <code>UnityEvent</code>만 호출하고 게임 매니저를 모릅니다. 미션을 먼저 만들고, 팀원이 네트워크 매니저를 나중에 이벤트에 연결했습니다.</p></div>
-      <div class="box"><h4>상태와 표현 분리</h4><p>엄폐 보조는 상태 머신으로 단계를 나눴고, 기절은 상태만 관리하며 이동 컴포넌트를 끄고 켭니다. 엄폐물 강조는 재질 대신 PropertyBlock만 바꿉니다.</p></div>
+      <div class="box"><h4>설계 문서에서 구현으로</h4><p>직접 쓴 VR 인터랙션 기획서에서 엄폐 보조의 발동 조건, 상태 전이(None → Approaching → InCoverAssist), 해제 조건, 핵심 변수를 먼저 정의하고 그대로 코드로 옮겼습니다. 끌어당기는 속도는 멀미를 막으려고 SmoothDamp 0.2초로 천천히 맞췄습니다.</p></div>
     </div>
   </div>
 
